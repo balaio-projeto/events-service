@@ -83,13 +83,13 @@ public record Evento(
 
         if ((dataInicio == null) != (dataFim == null)) {
             throw new IllegalArgumentException(
-                    "Datas inicial e final devem ser informadas juntas."
+                    "Informe as datas de início e de término do evento."
             );
         }
 
         if (dataInicio != null && dataFim.isBefore(dataInicio)) {
             throw new IllegalArgumentException(
-                    "Data final anterior à data inicial."
+                    "A data de término precisa ser igual ou posterior à data de início."
             );
         }
 
@@ -99,7 +99,7 @@ public record Evento(
                 || latitude < -90 || latitude > 90
                 || longitude < -180 || longitude > 180) {
             throw new IllegalArgumentException(
-                    "Coordenadas geográficas inválidas."
+                    "Marque um ponto válido no mapa."
             );
         }
     }

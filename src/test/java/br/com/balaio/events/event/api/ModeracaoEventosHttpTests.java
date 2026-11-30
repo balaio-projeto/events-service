@@ -217,7 +217,7 @@ class ModeracaoEventosHttpTests {
                         .contentType(MediaType.APPLICATION_JSON).content(invalido))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.erro.codigo").value("REQUISICAO_INVALIDA"))
-                .andExpect(jsonPath("$.erro.campos.nome").value("Dê um nome ao evento."))
+                .andExpect(jsonPath("$.erro.campos.nome").value("Informe o nome do evento."))
                 .andExpect(jsonPath("$.erro.campos.organizador", notNullValue()))
                 .andExpect(jsonPath("$.erro.campos.lat", notNullValue()))
                 .andExpect(jsonPath("$.erro.campos.lng", notNullValue()));

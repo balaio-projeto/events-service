@@ -37,7 +37,7 @@ public class ApiExceptionHandler {
                 codigo,
                 exception.getReason() != null
                         ? exception.getReason()
-                        : "Não foi possível processar a requisição."
+                        : "Não foi possível concluir sua solicitação. Tente novamente em alguns instantes."
         );
 
         return ResponseEntity
@@ -51,8 +51,7 @@ public class ApiExceptionHandler {
     ) {
         ApiError erro = new ApiError(
                 "REQUISICAO_INVALIDA",
-                "O parâmetro '" + exception.getName()
-                        + "' possui um valor inválido."
+                "Confira os filtros informados e tente novamente."
         );
 
         return ResponseEntity
@@ -68,9 +67,8 @@ public class ApiExceptionHandler {
                 .getFieldErrors()
                 .stream()
                 .findFirst()
-                .map(erro -> "Campo '" + erro.getField()
-                        + "': " + erro.getDefaultMessage())
-                .orElse("Dados inválidos.");
+                .map(erro -> erro.getDefaultMessage())
+                .orElse("Confira os dados informados e tente novamente.");
 
         Map<String, String> campos = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(erro ->
@@ -104,7 +102,7 @@ public class ApiExceptionHandler {
             HttpMessageNotReadableException ex
     ) {
         return erro(HttpStatus.BAD_REQUEST,
-                "REQUISICAO_INVALIDA", "O corpo da requisição é inválido.");
+                "REQUISICAO_INVALIDA", "Não foi possível processar os dados enviados. Confira as informações e tente novamente.");
     }
 
     @ExceptionHandler(EventoNaoEncontradoException.class)

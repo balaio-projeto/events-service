@@ -65,7 +65,7 @@ public class EventoController {
     @GetMapping("/{slug}")
     public ApiResponse<EventoResponse> consultarPorSlug(@PathVariable String slug){
         Evento evento = consultarPorSlugUseCase.executar(slug).orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND,"Evento não encontrado"
+                HttpStatus.NOT_FOUND,"Não encontramos este evento."
         ));
 
         return new ApiResponse<>(EventoResponse.fromDomain(evento),null);

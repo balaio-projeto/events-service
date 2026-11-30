@@ -14,7 +14,7 @@ public record CriarEventoRequest(
         @Size(max = 255, message = "O nome do evento ficou longo demais.")
         String slug,
 
-        @NotBlank(message = "Dê um nome ao evento.")
+        @NotBlank(message = "Informe o nome do evento.")
         @Size(max = 255, message = "Use até 255 caracteres no nome.")
         String nome,
 
@@ -25,11 +25,11 @@ public record CriarEventoRequest(
         )
         String tipo,
 
-        @NotBlank(message = "Diga quem organiza o evento.")
+        @NotBlank(message = "Informe quem organiza o evento.")
         @Size(max = 255, message = "Use até 255 caracteres para quem organiza.")
         String organizador,
 
-        @NotBlank(message = "Conte o que vai acontecer no evento.")
+        @NotBlank(message = "Descreva o que vai acontecer no evento.")
         String descricao,
 
         @NotBlank(message = "Informe as datas do evento.")
@@ -108,10 +108,10 @@ public record CriarEventoRequest(
         Double lng,
 
         @NotNull(message = "Informe os artesãos participantes.")
-        List<@NotBlank(message = "Participante inválido.") String> artesaos,
+        List<@NotBlank(message = "Remova os participantes em branco da lista.") String> artesaos,
 
         @NotNull(message = "Informe os coletivos participantes.")
-        List<@NotBlank(message = "Participante inválido.") String> coletivos,
+        List<@NotBlank(message = "Remova os participantes em branco da lista.") String> coletivos,
 
         LocalDate dataInicio,
         LocalDate dataFim,
