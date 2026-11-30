@@ -27,7 +27,7 @@ public class ConsultarEventosPublicosUseCase {
 
         if (latitude == null || longitude == null) {
             throw new IllegalArgumentException(
-                    "Latitude e longitude devem ser informadas juntas"
+                    "Não foi possível usar a localização informada. Tente novamente."
             );
         }
 
@@ -57,7 +57,7 @@ public class ConsultarEventosPublicosUseCase {
                 || longitude > 180) {
 
             throw new IllegalArgumentException(
-                    "Coordenadas geográficas inválidas"
+                    "Não foi possível usar a localização informada. Tente novamente."
             );
         }
     }

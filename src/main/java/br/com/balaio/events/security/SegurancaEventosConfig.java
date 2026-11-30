@@ -51,9 +51,9 @@ class SegurancaEventosConfig {
     @Bean
     SecurityFilterChain cadeiaSegurancaEventos(HttpSecurity http) throws Exception {
         AuthenticationEntryPoint naoAutenticado = (request, response, exception) ->
-                escreverErro(response, HttpServletResponse.SC_UNAUTHORIZED, "NAO_AUTENTICADO", "Autenticação necessária.");
+                escreverErro(response, HttpServletResponse.SC_UNAUTHORIZED, "NAO_AUTENTICADO", "Entre na sua conta para continuar.");
         AccessDeniedHandler semPermissao = (request, response, exception) ->
-                escreverErro(response, HttpServletResponse.SC_FORBIDDEN, "SEM_PERMISSAO", "Operação não permitida.");
+                escreverErro(response, HttpServletResponse.SC_FORBIDDEN, "SEM_PERMISSAO", "Sua conta não tem permissão para realizar esta ação.");
 
         return http
                 .csrf(csrf -> csrf.disable())

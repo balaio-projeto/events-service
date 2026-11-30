@@ -93,6 +93,6 @@ public class AdminEventoController {
                 .filter(status -> status.name().equals(normalizado))
                 .findFirst()
                 .orElseThrow(() -> new CampoInvalidoException(
-                        "estado", "Use PENDENTE, APROVADO ou REJEITADO."));
+                        "estado", "Escolha um filtro válido: pendentes, aprovados ou rejeitados."));
     }
 }
