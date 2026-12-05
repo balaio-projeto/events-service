@@ -1,8 +1,10 @@
 
 package br.com.balaio.events.event.api.dto;
 
+import br.com.balaio.events.event.application.usecase.PrevisaoEvento;
 import br.com.balaio.events.event.domain.DetalhesEvento;
 import br.com.balaio.events.event.domain.Evento;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.List;
 import java.util.Locale;
@@ -29,10 +31,15 @@ public record EventoResponse(
         Double lat,
         Double lng,
         List<String> artesaos,
-        List<String> coletivos
+        List<String> coletivos,
+        @JsonInclude(JsonInclude.Include.NON_NULL) PrevisaoEvento previsao
 ) {
 
     public static EventoResponse fromDomain(Evento evento) {
+        return fromDomain(evento, null);
+    }
+
+    public static EventoResponse fromDomain(Evento evento, PrevisaoEvento previsao) {
         DetalhesEvento detalhes = evento.detalhes();
         return new EventoResponse(
                 evento.slug(),
@@ -56,7 +63,8 @@ public record EventoResponse(
                 evento.latitude(),
                 evento.longitude(),
                 evento.artesaos(),
-                evento.coletivos()
+                evento.coletivos(),
+                previsao
         );
     }
 }

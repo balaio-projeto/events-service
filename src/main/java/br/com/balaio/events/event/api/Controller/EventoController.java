@@ -4,6 +4,7 @@ import br.com.balaio.events.event.api.dto.ApiResponse;
 import br.com.balaio.events.event.api.dto.CriarEventoRequest;
 import br.com.balaio.events.event.api.dto.EventoResponse;
 import br.com.balaio.events.event.api.dto.EventoSubmetidoResponse;
+import br.com.balaio.events.event.application.usecase.ConsultarPrevisaoEventoUseCase;
 import br.com.balaio.events.event.application.usecase.ConsultarEventoPorSlugUseCase;
 import br.com.balaio.events.event.application.usecase.ConsultarEventosPublicosUseCase;
 import br.com.balaio.events.event.application.usecase.CriarEventoUseCase;
@@ -28,15 +29,18 @@ public class EventoController {
     private final ConsultarEventosPublicosUseCase useCase;
     private final ConsultarEventoPorSlugUseCase consultarPorSlugUseCase;
     private final CriarEventoUseCase criarEventoUseCase;
+    private final ConsultarPrevisaoEventoUseCase consultarPrevisao;
 
     public EventoController(
             ConsultarEventosPublicosUseCase useCase,
             ConsultarEventoPorSlugUseCase consultarPorSlugUseCase,
-            CriarEventoUseCase criarEventoUseCase
+            CriarEventoUseCase criarEventoUseCase,
+            ConsultarPrevisaoEventoUseCase consultarPrevisao
     ) {
         this.useCase = useCase;
         this.consultarPorSlugUseCase = consultarPorSlugUseCase;
         this.criarEventoUseCase = criarEventoUseCase;
+        this.consultarPrevisao = consultarPrevisao;
     }
 
     @GetMapping
@@ -68,7 +72,7 @@ public class EventoController {
                 HttpStatus.NOT_FOUND,"Não encontramos este evento."
         ));
 
-        return new ApiResponse<>(EventoResponse.fromDomain(evento),null);
+        return new ApiResponse<>(EventoResponse.fromDomain(evento, consultarPrevisao.executar(evento)), null);
     }
 
     @PostMapping

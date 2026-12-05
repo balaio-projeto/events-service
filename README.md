@@ -66,3 +66,7 @@ Regras aplicadas (`br.com.balaio.events.security`):
 Limitação: o papel de um JWT já emitido vale até `exp`. Uma promoção administrativa só vale após novo login.
 
 Estado: submissão, fila e decisão (PI-205) estão implementadas sobre esta autorização. Os testes `EventoPersistenciaPostgresTest`, `ModeracaoEventosHttpTests` e `EventsServiceApplicationTests` precisam de PostgreSQL (variáveis `SPRING_DATASOURCE_*`); os testes de segurança usam slice web (`@WebMvcTest`) e não dependem de banco.
+
+## Previsão para eventos
+
+[Configuração e contrato do detalhe público](docs/previsao-eventos.md)

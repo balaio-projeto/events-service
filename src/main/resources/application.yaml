@@ -21,6 +21,13 @@ balaio:
     audience: ${JWT_AUDIENCE:}
   profile-url: ${PROFILE_SERVICE_URL:http://localhost:8082}
   internal-token: ${BALAIO_INTERNAL_TOKEN:}
+  previsao:
+    habilitada: ${EVENTOS_PREVISAO_HABILITADA:false}
+    jdbc-url: ${EVENTOS_PREVISAO_JDBC_URL:}
+    usuario: ${EVENTOS_PREVISAO_USUARIO:}
+    senha: ${EVENTOS_PREVISAO_SENHA:}
+    validade-horas: ${EVENTOS_PREVISAO_VALIDADE_HORAS:12}
+    timeout-segundos: ${EVENTOS_PREVISAO_TIMEOUT_SEGUNDOS:2}
 management:
   endpoints:
     web:
